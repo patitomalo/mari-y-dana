@@ -1,17 +1,19 @@
-/* La galería envía contadores, sin URL, identificadores de foto ni contenido. */
+/* El sitio envía contadores, sin URL, identificadores de foto ni contenido. */
 (()=>{
   if(location.origin!=='https://mari-and-dana.com'||navigator.webdriver)return;
   const api='https://7zkkd94dvj.execute-api.us-east-2.amazonaws.com/actividad';
   const key='dm-actividad';
-  let local, timer, pending={};
+  const page=document.currentScript.dataset.page;
+  let local, timer, pending={page};
   function visitor(){
     let prev=local;
     try{prev=JSON.parse(localStorage.getItem(key))||prev;}catch{}
     const now=Date.now(), day=new Date(now-10800000).toISOString().slice(0,10);
-    const id=prev?.day===day?prev.id:Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+    const reuse=/^[a-f0-9]{32}$/.test(prev?.id)&&now-prev.last<30*86400000;
+    const id=reuse?prev.id:Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
     local={day,id,last:now};
     try{localStorage.setItem(key,JSON.stringify(local));}catch{}
-    return {browser:id,visit:!prev||prev.day!==day||now-prev.last>=1800000};
+    return {browser:id,visit:!reuse||prev.day!==day||now-prev.last>=1800000};
   }
   function flush(){
     clearTimeout(timer);

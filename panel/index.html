@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://7zkkd94dvj.execute-api.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Dana y Mari · Actividad del álbum</title>
-  <link rel="stylesheet" href="panel.css">
-  <script defer src="panel.js"></script>
+  <title>Dana y Mari · Actividad del sitio</title>
+  <link rel="stylesheet" href="panel.css?v=2">
+  <script defer src="panel.js?v=2"></script>
 </head>
 <body>
   <main id="gate">
@@ -16,7 +16,7 @@
       <img src="../img/anillos.svg" alt="" width="104" height="104">
       <div class="signature">Dana y Mari</div>
       <p class="eyebrow">13 · 12 · 2026</p>
-      <h1>Actividad del álbum</h1>
+      <h1>Actividad del sitio</h1>
       <label for="code">Código de acceso</label>
       <input id="code" required maxlength="24" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <button id="enter">Ver el panel</button>
@@ -27,18 +27,31 @@
   <main id="panel" hidden>
     <header><a class="signature" href="/">Dana y Mari</a><button id="exit">Cerrar sesión</button></header>
     <div class="row">
-      <h1>Actividad del álbum</h1>
+      <h1>Actividad del sitio</h1>
       <nav aria-label="Período"><button data-n="1">Hoy</button><button data-n="7" aria-pressed="true">7 días</button><button data-n="30">30 días</button></nav>
     </div>
     <div class="hero">
-      <div><p class="eyebrow">Visitas al álbum</p><strong id="visits"></strong><p id="period"></p></div>
-      <div><p class="eyebrow">Visitantes de hoy</p><strong id="visitors"></strong><p>Navegadores distintos</p></div>
+      <div><p class="eyebrow">Visitas al sitio</p><strong id="visits"></strong><p id="period"></p></div>
+      <div><p class="eyebrow">Visitantes únicos</p><strong id="visitors"></strong><p>Navegadores distintos en el período</p></div>
       <img src="../img/anillos.svg" alt="">
     </div>
+    <section>
+      <h2>Cómo recorren el sitio</h2>
+      <dl class="overview">
+        <div><dt>Visitas por visitante</dt><dd id="frequency"></dd></div>
+        <div><dt>Páginas vistas</dt><dd id="views"></dd></div>
+        <div><dt>Hora con más visitas</dt><dd id="peak"></dd></div>
+        <div><dt>Día con más visitas</dt><dd id="best"></dd></div>
+      </dl>
+    </section>
     <section id="trend">
       <h2>Visitas por día</h2>
       <div id="plot"></div>
       <p id="selected" aria-live="polite"></p>
+    </section>
+    <section>
+      <h2>Páginas vistas</h2>
+      <div id="sections"></div>
     </section>
     <section>
       <h2>En la galería</h2>
@@ -47,12 +60,16 @@
         <div><dt>Descargas individuales</dt><dd id="downloads"></dd></div>
         <div><dt>Descargas del ZIP</dt><dd id="zip"></dd></div>
         <div><dt>Búsquedas por selfie</dt><dd id="searches"></dd></div>
+        <div><dt>Fotos por visita al sitio</dt><dd id="average"></dd></div>
         <div><dt>Con coincidencias</dt><dd id="found"></dd></div>
+        <div><dt>Porcentaje con coincidencias</dt><dd id="rate"></dd></div>
+        <div><dt>Sin coincidencias</dt><dd id="misses"></dd></div>
       </dl>
     </section>
     <footer><div><span id="updated" role="status"></span> <button id="refresh">Actualizar</button></div>
       <p id="since"></p>
-      <p>Una visita nueva empieza tras 30 minutos de inactividad o al cambiar el día. Los visitantes son una estimación por navegador. Las descargas cuentan clics y las coincidencias indican búsquedas con al menos una foto sugerida.</p>
+      <p id="coverage"></p>
+      <p>Una visita nueva empieza tras 30 minutos de inactividad o al cambiar el día. Los visitantes se estiman con un identificador aleatorio por navegador que se renueva tras 30 días sin actividad. Una persona en dos dispositivos puede contar dos veces. Las páginas vistas incluyen recargas. Las descargas cuentan clics y las coincidencias indican búsquedas con al menos una foto sugerida.</p>
     </footer>
   </main>
 </body>

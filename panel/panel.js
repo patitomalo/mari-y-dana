@@ -16,7 +16,8 @@
     el('enter').disabled=el('refresh').disabled=false;
     el('error').textContent=message;
     el('plot').replaceChildren();
-    for(const id of [...fields,'visitors','period','selected','since','updated'])el(id).textContent='';
+    el('sections').replaceChildren();
+    for(const id of [...fields,'frequency','views','peak','best','average','rate','misses','coverage','visitors','period','selected','since','updated'])el(id).textContent='';
   }
   function chart(days){
     const plot=el('plot');
@@ -51,8 +52,43 @@
   function render(){
     const days=Object.entries(data.days).filter(([day])=>day>=data.since.slice(0,10)).sort(([a],[b])=>a.localeCompare(b)).slice(-n);
     for(const b of periods)b.setAttribute('aria-pressed',Number(b.dataset.n)===n);
-    for(const field of fields)el(field).textContent=number(days.reduce((sum,[,v])=>sum+(v[field]||0),0));
-    el('visitors').textContent=number(days.at(-1)[1].visitors||0);
+    const sum=key=>days.reduce((total,[,row])=>total+(row[key]||0),0);
+    const ratio=(a,b)=>b?(a/b).toLocaleString('es-UY',{maximumFractionDigits:1}):'—';
+    for(const field of fields)el(field).textContent=number(sum(field));
+    // Si el día de la visita anterior cae en el período, ya contamos ese navegador.
+    let visitors=sum('visitors');
+    days.forEach(([,row],i)=>{
+      for(let gap=1;gap<=i;gap++)visitors-=row['gap'+gap]||0;
+    });
+    el('visitors').textContent=number(visitors);
+    el('frequency').textContent=ratio(sum('visits'),visitors);
+    el('average').textContent=ratio(sum('opens'),sum('visits'));
+    el('rate').textContent=sum('searches')?ratio(100*sum('found'),sum('searches'))+' %':'—';
+    el('misses').textContent=number(sum('searches')-sum('found'));
+    const best=days.reduce((a,b)=>(b[1].visits||0)>(a[1].visits||0)?b:a);
+    el('best').textContent=best[1].visits?label(best[0]):'—';
+    const hours=Array.from({length:24},(_,i)=>sum('h'+String(i).padStart(2,'0')));
+    const peak=Math.max(...hours);
+    el('peak').textContent=peak?String(hours.indexOf(peak)).padStart(2,'0')+':00':'—';
+    const pages={album:'Álbum',invite:'Invitación',guide:'Guía de viaje',food:'Dónde comer'};
+    const ordered=Object.keys(pages).sort((a,b)=>sum(b)-sum(a));
+    const views=ordered.reduce((total,k)=>total+sum(k),0);
+    el('views').textContent=views||!sum('visits')?number(views):'—';
+    const sections=el('sections');
+    sections.replaceChildren();
+    for(const k of ordered){
+      const row=document.createElement('div'),bar=document.createElement('progress'),value=document.createElement('strong');
+      bar.max=views||1;
+      bar.value=sum(k);
+      bar.setAttribute('aria-label',pages[k]);
+      value.textContent=number(sum(k));
+      row.append(pages[k],bar,value);
+      sections.append(row);
+    }
+    if(!views)sections.textContent='Todavía no hay vistas registradas para este período.';
+    el('coverage').textContent=days[0][0]==='2026-12-23'
+      ?'El 23 de diciembre empezamos midiendo solo el álbum. Las vistas de página y los horarios son parciales ese día.'
+      :'Las vistas de página excluyen el panel privado.';
     el('period').textContent=days.length===1?'Hoy, '+label(days[0][0]):label(days[0][0])+' – '+label(days.at(-1)[0]);
     el('since').textContent='Medición desde el '+format(data.since,{dateStyle:'medium',timeStyle:'short'})+' · Hora de Uruguay';
     chart(days);
