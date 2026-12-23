@@ -94,10 +94,6 @@ body.visor-abierto { overflow: hidden; }
 .musica__ico--on { display: none; }
 .musica.activa .musica__ico--on { display: block; }
 .musica.activa .musica__ico--off { display: none; }
-/* el reproductor queda cargado pero invisible: solo se escucha */
-.musica__video { position: absolute; left: 0; bottom: 100%; width: 232px; max-width: 100%; padding: 6px; opacity: 0; pointer-events: none; }
-.musica__video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
-.musica.ver .musica__video { position: static; opacity: 1; pointer-events: auto; background: var(--paper); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
-.musica__ayuda { margin: 6px 2px 2px; font-size: 12px; color: var(--ink); text-align: center; }
-.musica__ayuda[hidden] { display: none; }
-[data-lang="he"] .musica__ayuda { direction: rtl; font-family: Heebo, var(--body); }
+/* el reproductor queda cargado pero NUNCA se ve: solo se escucha */
+.musica__video { position: absolute; left: 0; bottom: 0; width: 200px; height: 113px; overflow: hidden; opacity: 0 !important; pointer-events: none !important; z-index: -1; clip-path: inset(50%); }
+.musica__video iframe { display: block; width: 200px; height: 113px; border: 0; }
