@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Jost:wght@300;400;500&family=Heebo:wght@300;400;500&family=Frank+Ruhl+Libre:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261223">
-<link rel="stylesheet" href="css/galeria.css?v=4">
+<link rel="stylesheet" href="css/galeria.css?v=5">
 </head>
 <body class="galeria">
 
@@ -64,12 +64,11 @@
 </footer>
 
 <!-- MÚSICA de fondo: audio del video oficial de YouTube (el video no se muestra); arranca con el primer toque y se puede apagar -->
-<aside class="musica" id="musica" data-video="U0_LLx-otXE" data-inicio="13" aria-label="Música">
+<aside class="musica activa" id="musica" data-video="U0_LLx-otXE" data-inicio="13" aria-label="Música">
   <div class="musica__video" id="musica-video" aria-hidden="true"><div id="musica-yt"></div></div>
-  <button class="musica__btn" id="musica-btn" type="button" aria-pressed="false" aria-label="Activar la música">
+  <button class="musica__btn" id="musica-btn" type="button" aria-pressed="true" aria-label="Apagar la música">
     <svg class="musica__ico musica__ico--on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 010 6"/><path d="M18 6.5a7.5 7.5 0 010 11"/></svg>
     <svg class="musica__ico musica__ico--off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/></svg>
-    <span class="musica__titulo" dir="ltr">¿Qué será que es? · Jorge Drexler</span>
   </button>
 </aside>
 
@@ -98,6 +97,6 @@
 <script src="js/i18n.js?v=20261223c"></script>
 <script src="fotos/fotos.js?v=1"></script>
 <script src="js/galeria.js?v=1"></script>
-<script src="js/musica.js?v=3"></script>
+<script src="js/musica.js?v=4"></script>
 </body>
 </html>
