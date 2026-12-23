@@ -138,10 +138,9 @@ body:has(.selfie dialog[open]) { overflow:hidden; }
 .selfie .frame.steady { outline-color:var(--c-olive); box-shadow:0 0 0 6px #597f40; }
 .selfie .frame.steady + .guide { font-weight:500; color:var(--c-forest); }
 
-.selfie .consent { display:flex; align-items:flex-start; gap:9px; margin:12px auto 16px; font-size:14px; line-height:1.35; text-align:start; cursor:pointer; }
-.selfie .consent input { flex:none; width:20px; height:20px; margin:0; accent-color:var(--c-olive); }
+.selfie .notice { margin:8px auto 14px; max-width:320px; font-size:14px; line-height:1.35; }
 .selfie dialog a { color:var(--c-deep); text-decoration:underline; font-size:13px; }
 .selfie button:disabled { cursor:not-allowed; }
 .selfie .frame { width:min(60vw,25dvh,230px); }
-.selfie:has(video:not([hidden])) .consent, .selfie:has(video:not([hidden])) small, .selfie:has(video:not([hidden])) dialog a { display:none; }
+.selfie:has(video:not([hidden])) .notice, .selfie:has(video:not([hidden])) small, .selfie:has(video:not([hidden])) dialog a { display:none; }
 .selfie:has(video:not([hidden])) .frame { width:min(68vw,37dvh,290px); }

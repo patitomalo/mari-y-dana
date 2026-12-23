@@ -28,16 +28,16 @@ function iniciarSelfie(render) {
         <svg class="progress-ring" viewBox="0 0 320 400" aria-hidden="true"><ellipse cx="160" cy="200" rx="160" ry="200" pathLength="100"/></svg>
       </div>
       <div role="status" class="guide"></div>
-      <label class="consent"><input type="checkbox"><span></span></label>
-      <button class="shoot" disabled></button>
-      <button class="choose" disabled></button>
+      <div class="notice"></div>
+      <button class="shoot"></button>
+      <button class="choose"></button>
       <input type="file" accept="image/*" hidden>
       <small></small> <a href="https://aws.amazon.com/rekognition/faqs/" rel="noopener noreferrer" target="_blank"></a>
     </dialog>`;
   const privacy = {
-    es:['Acepto enviar mi propia foto a Amazon Rekognition (Ohio, EE. UU.) para buscarme en este álbum.','El sitio no guarda la selfie. AWS puede conservarla para mejorar sus servicios. Usamos un identificador temporal de red para limitar consultas. Borrado del índice facial programado para el 23/03/2027.','Se alcanzó el límite de búsquedas. Probá más tarde.','No pudimos consultar el álbum. Probá de nuevo en unos minutos.','Privacidad de AWS'],
-    pt:['Aceito enviar minha própria foto ao Amazon Rekognition (Ohio, EUA) para me encontrar no álbum.','O site não salva a selfie. A AWS pode retê-la para melhorar os serviços. Usamos um identificador temporário de rede para limitar consultas. Exclusão do índice facial prevista para 23/03/2027.','Limite de buscas atingido. Tente mais tarde.','Não foi possível consultar o álbum. Tente novamente em alguns minutos.','Privacidade da AWS'],
-    he:['אני מסכים/ה לשלוח תמונה של עצמי אל Amazon Rekognition באוהיו, ארה״ב, לצורך חיפוש באלבום.','האתר אינו שומר את הסלפי. AWS עשויה לשמור אותו לשיפור השירות. מזהה רשת זמני משמש להגבלת החיפושים. מחיקת אינדקס הפנים מתוכננת ל־23/03/2027.','הגעתם למגבלת החיפושים. נסו שוב מאוחר יותר.','לא הצלחנו לחפש באלבום. נסו שוב בעוד כמה דקות.','פרטיות AWS']
+    es:['Usá solo tu foto. La imagen se enviará a Amazon Rekognition (Ohio, EE. UU.) para buscarte en el álbum.','El sitio no guarda la selfie. AWS puede conservarla para mejorar sus servicios. Usamos un identificador temporal de red para limitar consultas. Borrado del índice facial programado para el 23/03/2027.','Se alcanzó el límite de búsquedas. Probá más tarde.','No pudimos consultar el álbum. Probá de nuevo en unos minutos.','Privacidad de AWS'],
+    pt:['Use só sua foto. A imagem será enviada ao Amazon Rekognition (Ohio, EUA) para buscar você no álbum.','O site não salva a selfie. A AWS pode retê-la para melhorar os serviços. Usamos um identificador temporário de rede para limitar consultas. Exclusão do índice facial prevista para 23/03/2027.','Limite de buscas atingido. Tente mais tarde.','Não foi possível consultar o álbum. Tente novamente em alguns minutos.','Privacidade da AWS'],
+    he:['השתמשו רק בתמונה שלכם. היא תישלח אל Amazon Rekognition באוהיו, ארה״ב לחיפוש באלבום.','האתר אינו שומר את הסלפי. AWS עשויה לשמור אותו לשיפור השירות. מזהה רשת זמני משמש להגבלת החיפושים. מחיקת אינדקס הפנים מתוכננת ל־23/03/2027.','הגעתם למגבלת החיפושים. נסו שוב מאוחר יותר.','לא הצלחנו לחפש באלבום. נסו שוב בעוד כמה דקות.','פרטיות AWS']
   };
   const coaching={
     es:{intro:'La foto se toma automáticamente al centrar tu cara.',loading:'Preparando la captura automática…',center:'Centrá tu cara en el óvalo',many:'Solo una persona en pantalla',closer:'Acercate un poco',back:'Alejate un poco',straight:'Mirá de frente y enderezá la cabeza',light:'Buscá una luz suave de frente',hold:'¡Ahí está! Quedate quieto un segundo',manual:'Captura automática no disponible. Tocá Sacar foto.'},
@@ -55,15 +55,13 @@ function iniciarSelfie(render) {
   const get = sel=>box.querySelector(sel);
   const [open,reset,more,close,shoot,choose] = box.querySelectorAll('button');
   const dialog=get('dialog'), video=get('video'), input=get('input[type=file]');
-  const consent=get('.consent input');
-  consent.onchange=()=>{if(!consent.checked)cancel();else update();};
   let primary=[], stream, generation=0, request, message=0, matches=[], possible=[], expanded=false;
   const t=()=>words[window.LANG] || words.es;
   const l=()=>labels[window.LANG] || labels.es;
   function update(){
     const w=t(), a=l();
     const p=privacy[window.LANG]||privacy.es;
-    get('.consent span').textContent=p[0];
+    get('.notice').textContent=p[0];
     get('small').textContent=p[1];
     get('dialog a').textContent=p[4];
     get('span').textContent=w[0];
@@ -77,8 +75,7 @@ function iniciarSelfie(render) {
     get('p').textContent=matches.length ? (expanded?a[6]:w[9])+' · '+matches.length : '';
     get('.guide').textContent=stream?a[1]:message===11?a[4]:message===12?p[2]:message===13?p[3]:message?w[message]:(coaching[window.LANG]||coaching.es).intro;
     shoot.textContent=stream?a[2]:a[0];
-    shoot.disabled=choose.disabled=!consent.checked || message===5;
-    consent.disabled=message===5;
+    shoot.disabled=choose.disabled=message===5;
     choose.textContent=w[2];
 
   }
@@ -121,14 +118,14 @@ function iniciarSelfie(render) {
   more.onclick=()=>display(expanded?primary:possible,!expanded);
   open.onclick=()=>{ if(expired()){box.remove();return;} message=0; update(); dialog.showModal(); };
   close.onclick=()=>dialog.close();
-  dialog.onclose=()=>{consent.checked=false;cancel();};
-  window.addEventListener('pagehide',()=>{ consent.checked=false; cancel(); });
+  dialog.onclose=cancel;
+  window.addEventListener('pagehide',()=>{  cancel(); });
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden && dialog.open && !request){ stop(); update(); }
   });
   document.addEventListener('langchange',update);
   shoot.onclick=async()=>{
-    if(!consent.checked || request)return;
+    if(request)return;
     if(stream){
       if(video.videoWidth && video.readyState>=2) search(video);
       return;
@@ -164,7 +161,7 @@ function iniciarSelfie(render) {
     if(file) search(file);
   };
   async function search(source){
-    if(request || !dialog.open || !consent.checked || expired())return;
+    if(request || !dialog.open || expired())return;
     const ctrl=request=new AbortController();
     const timeout=setTimeout(()=>{if(request===ctrl){ctrl.abort();stop();message=13;update();}},24000);
     message=5;
@@ -188,7 +185,7 @@ function iniciarSelfie(render) {
       stop(); update();
       const body=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));
       if(!body)throw Error();
-      if(ctrl.signal.aborted || !dialog.open || !consent.checked)return;
+      if(ctrl.signal.aborted || !dialog.open)return;
       if(expired()){dialog.close();box.remove();return;}
       const response=await fetch('https://7zkkd94dvj.execute-api.us-east-2.amazonaws.com/buscar',{
         method:'POST',headers:{'X-Selfie':'consent-v1','Content-Type':'image/jpeg'},
