@@ -96,3 +96,52 @@ body.visor-abierto { overflow: hidden; }
 /* el reproductor queda cargado pero NUNCA se ve: solo se escucha */
 .musica__video { position: absolute; left: 0; bottom: 0; width: 200px; height: 113px; overflow: hidden; opacity: 0 !important; pointer-events: none !important; z-index: -1; clip-path: inset(50%); }
 .musica__video iframe { display: block; width: 200px; height: 113px; border: 0; }
+.selfie { margin: 20px auto 0; max-width: 480px; }
+.selfie .gbtn { cursor: pointer; font-family: inherit; }
+.selfie summary::-webkit-details-marker, .selfie [hidden] { display: none; }
+.selfie p { margin: 14px auto; font-size: 16px; line-height: 1.45; }
+.selfie button:disabled { opacity: .55; cursor: wait; }
+.selfie { margin: 0 auto 20px; }
+.selfie p:empty { display:none }
+.selfie button { font: inherit; cursor:pointer; }
+.selfie button:not(.gbtn) { border:0; background:none; color:inherit; }
+.selfie .more,.selfie .choose { text-decoration:underline; text-underline-offset:4px; padding:8px 12px; font-size:15px; }
+.selfie dialog { width:min(420px,94vw); max-height:94dvh; padding:24px 22px 20px; border:0; border-radius:160px 160px 18px 18px / 60px 60px 18px 18px; background:var(--paper); color:var(--c-forest); text-align:center; }
+.selfie dialog::backdrop { background:rgba(19,29,14,.78); backdrop-filter:blur(5px); }
+body:has(.selfie dialog[open]) { overflow:hidden; }
+.selfie .dismiss { position:absolute; top:21px; right:16px; width:44px; height:44px; font:28px/1 sans-serif; }
+.selfie .signature { font:clamp(43px,7dvh,62px)/1 var(--script); color:var(--c-olive); }
+.selfie .wedding-date { font:14px var(--display); letter-spacing:.22em; color:var(--c-deep); margin:4px auto 12px; }
+.selfie h2 { font:normal 25px/1.15 var(--display); margin:0 0 17px; }
+.selfie .frame { position:relative; width:min(61vw,29dvh,245px); aspect-ratio:4/5; margin:auto; border-radius:50%; background:#e5e6d9; outline:1px solid var(--c-khaki); outline-offset:5px; }
+.selfie .frame::before,.selfie .frame::after { content:'✧'; position:absolute; color:var(--c-terracotta); font-size:30px; top:8%; left:-8%; }
+.selfie .frame::after { top:71%; left:auto; right:-9%; font-size:23px; }
+.selfie .frame img { width:56%; opacity:.65; position:absolute; inset:0; margin:auto; }
+.selfie video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); border-radius:50%; }
+.selfie video:not([hidden])+img { display:none; }
+.selfie .guide { margin:18px auto 12px; font-size:16px; line-height:1.35; }
+.selfie button.shoot { display:block; margin:auto; border-radius:30px; background:var(--c-olive); padding:12px 28px; color:var(--paper); min-width:68%; }
+.selfie small { display:block; font-size:13px; max-width:300px; margin:4px auto 0; color:var(--ink-soft); line-height:1.35; }
+.gal-hero > .gal-acciones .gbtn--lleno { color:var(--paper); background:transparent; }
+.selfie .signature { font-size:min(13vw,7dvh,58px); }
+.selfie .dismiss { right:10px; }
+.selfie .gbtn:focus-visible,.selfie dialog button:focus-visible { outline:2px solid var(--c-terracotta); outline-offset:2px; }
+.selfie button:disabled { cursor:wait; }
+@media (max-height:660px) {
+  .selfie dialog { padding-block:16px 12px; }
+  .selfie .frame { width:24dvh; }
+  .selfie .guide { margin:13px auto 8px; }
+}
+.selfie { scroll-margin-top:24px; }
+.selfie .progress-ring { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; transform:rotate(-90deg) scale(1.25,.8); }
+.selfie .progress-ring ellipse { fill:none; stroke:#acec93; stroke-width:7; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .11s linear; }
+.selfie .frame.steady { outline-color:var(--c-olive); box-shadow:0 0 0 6px #597f40; }
+.selfie .frame.steady + .guide { font-weight:500; color:var(--c-forest); }
+
+.selfie .consent { display:flex; align-items:flex-start; gap:9px; margin:12px auto 16px; font-size:14px; line-height:1.35; text-align:start; cursor:pointer; }
+.selfie .consent input { flex:none; width:20px; height:20px; margin:0; accent-color:var(--c-olive); }
+.selfie dialog a { color:var(--c-deep); text-decoration:underline; font-size:13px; }
+.selfie button:disabled { cursor:not-allowed; }
+.selfie .frame { width:min(60vw,25dvh,230px); }
+.selfie:has(video:not([hidden])) .consent, .selfie:has(video:not([hidden])) small, .selfie:has(video:not([hidden])) dialog a { display:none; }
+.selfie:has(video:not([hidden])) .frame { width:min(68vw,37dvh,290px); }

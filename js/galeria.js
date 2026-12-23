@@ -11,7 +11,7 @@
   // ---------- textos que dependen del idioma ----------
   function textos() {
     var info = document.getElementById('zip-info');
-    if (info) info.textContent = tr('gal_zip').replace('{n}', FOTOS.length).replace('{mb}', ZIP.mb || '…');
+    if (info) info.textContent = tr('gal_zip').replace('{n}', window.FOTOS.length).replace('{mb}', ZIP.mb || '…');
     var et = { 'visor-cerrar': 'gal_cerrar', 'visor-ant': 'gal_ant', 'visor-sig': 'gal_sig', 'visor-bajar': 'gal_una' };
     Object.keys(et).forEach(function (id) { var el = document.getElementById(id); if (el) { el.setAttribute('aria-label', tr(et[id])); el.title = tr(et[id]); } });
   }
@@ -22,14 +22,21 @@
   function azar(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   var PATRON = ['S', 'M', 'M', 'S', 'L', 'M', 'S', 'M', 'L', 'S', 'M', 'M', 'XL'];
   var nodos = [];
-  FOTOS.forEach(function (f, i) {
-    var a = document.createElement('a');
-    a.className = 'foto'; a.href = base + 'fotos/g/' + f.f + '.jpg'; a.setAttribute('data-i', i);
-    var img = document.createElement('img');
-    img.alt = 'Foto ' + (i + 1); img.decoding = 'async'; if (i > 5) img.loading = 'lazy';
-    img.width = f.w; img.height = f.h;
-    a.appendChild(img); cont.appendChild(a); nodos.push({ a: a, img: img, f: f });
-  });
+  function renderFotos(lista) {
+    FOTOS = lista;
+    nodos = [];
+    cont.replaceChildren();
+    anchoPrevio = 0;
+    FOTOS.forEach(function (f, i) {
+      var a = document.createElement('a');
+      a.className = 'foto'; a.href = base + 'fotos/g/' + f.f + '.jpg'; a.setAttribute('data-i', i);
+      var img = document.createElement('img');
+      img.alt = 'Foto ' + (i + 1); img.decoding = 'async'; if (i > 5) img.loading = 'lazy';
+      img.width = f.w; img.height = f.h;
+      a.appendChild(img); cont.appendChild(a); nodos.push({ a: a, img: img, f: f });
+    });
+    armar();
+  }
 
   var anchoPrevio = 0;
   function armar() {
@@ -69,7 +76,11 @@
     });
     cont.style.height = Math.ceil(fondo + 10) + 'px';
   }
-  armar();
+  renderFotos(FOTOS);
+  if (typeof iniciarSelfie === 'function') {
+    try { iniciarSelfie(renderFotos); }
+    catch { document.querySelector('.selfie')?.remove(); }
+  }
   var espera; window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(armar, 150); });
 
   // ---------- visor ----------

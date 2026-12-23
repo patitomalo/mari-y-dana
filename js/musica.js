@@ -39,6 +39,6 @@
 
   btn.addEventListener('click', function () { quiere = !quiere; pintar(); if (quiere) encender(); else apagar(); });
   // cualquier toque en la página arranca la música si está prendida y todavía no suena
-  function toque(e) { if (!quiere || suena || caja.contains(e.target)) return; encender(); }
+  function toque(e) { if (!quiere || suena || caja.contains(e.target) || e.target.closest?.('.selfie')) return; encender(); }
   document.addEventListener('pointerdown', toque, true); document.addEventListener('keydown', toque, true);
 })();
