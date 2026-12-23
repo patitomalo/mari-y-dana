@@ -88,6 +88,7 @@
       cuenta = document.getElementById('visor-cuenta'), bajar = document.getElementById('visor-bajar');
   var actual = -1, foco = null;
   function mostrar(i) {
+    document.dispatchEvent(new Event('foto-abierta'));
     actual = (i + FOTOS.length) % FOTOS.length;
     var f = FOTOS[actual], url = base + 'fotos/g/' + f.f + '.jpg';
     vimg.src = base + 'fotos/m/' + f.f + '.jpg';             // aparece al instante con la miniatura

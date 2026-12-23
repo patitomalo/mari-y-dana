@@ -1,0 +1,116 @@
+(()=>{
+  const el=id=>document.getElementById(id);
+  const periods=document.querySelectorAll('[data-n]');
+  const zone='America/Montevideo';
+  const format=(date,options)=>new Date(date).toLocaleString('es-UY',{timeZone:zone,...options});
+  const label=day=>format(day+'T12:00:00Z',{day:'numeric',month:'short'});
+  const number=n=>n.toLocaleString('es-UY');
+  const fields=['visits','opens','downloads','zip','searches','found'];
+  let code='',data,request,lastAction=0,n=7,selected;
+  function lock(message=''){
+    request?.abort();
+    request=data=selected=null;
+    code=el('code').value='';
+    el('panel').hidden=true;
+    el('gate').hidden=false;
+    el('enter').disabled=el('refresh').disabled=false;
+    el('error').textContent=message;
+    el('plot').replaceChildren();
+    for(const id of [...fields,'visitors','period','selected','since','updated'])el(id).textContent='';
+  }
+  function chart(days){
+    const plot=el('plot');
+    plot.replaceChildren();
+    el('trend').hidden=days.length<2;
+    if(days.length<2)return;
+    const max=Math.max(1,...days.map(([,v])=>v.visits||0));
+    const svgNode=name=>document.createElementNS('http://www.w3.org/2000/svg',name);
+    days.forEach(([day,v],i)=>{
+      const button=document.createElement('button'),svg=svgNode('svg'),rect=svgNode('rect');
+      const count=v.visits||0,height=count?Math.max(2,count/max*100):0;
+      const description=label(day)+' · '+number(count)+(count===1?' visita':' visitas');
+      svg.setAttribute('viewBox','0 0 10 100');
+      svg.setAttribute('preserveAspectRatio','none');
+      rect.setAttribute('y',100-height);
+      rect.setAttribute('width',10);
+      rect.setAttribute('height',height);
+      svg.append(rect);
+      button.append(svg,days.length<=12||i%5===0?day.slice(-2):'\u00a0');
+      button.setAttribute('aria-label',description);
+      button.title=description;
+      button.onclick=()=>{
+        selected=day;
+        for(const b of plot.children)b.setAttribute('aria-pressed',b===button);
+        el('selected').textContent=description;
+      };
+      plot.append(button);
+    });
+    const index=days.findIndex(([day])=>day===selected);
+    plot.children[index<0?days.length-1:index].click();
+  }
+  function render(){
+    const days=Object.entries(data.days).filter(([day])=>day>=data.since.slice(0,10)).sort(([a],[b])=>a.localeCompare(b)).slice(-n);
+    for(const b of periods)b.setAttribute('aria-pressed',Number(b.dataset.n)===n);
+    for(const field of fields)el(field).textContent=number(days.reduce((sum,[,v])=>sum+(v[field]||0),0));
+    el('visitors').textContent=number(days.at(-1)[1].visitors||0);
+    el('period').textContent=days.length===1?'Hoy, '+label(days[0][0]):label(days[0][0])+' – '+label(days.at(-1)[0]);
+    el('since').textContent='Medición desde el '+format(data.since,{dateStyle:'medium',timeStyle:'short'})+' · Hora de Uruguay';
+    chart(days);
+  }
+  async function load(){
+    if(request||!code)return;
+    const controller=request=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
+    el('enter').disabled=el('refresh').disabled=true;
+    el('error').textContent='';
+    try{
+      const response=await fetch('https://7zkkd94dvj.execute-api.us-east-2.amazonaws.com/panel',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code}),
+        signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'
+      });
+      if(request!==controller)return;
+      if(response.status===401)return lock('Código incorrecto. Probá de nuevo.');
+      if(response.status===429)return lock('Demasiados intentos. Esperá unos minutos.');
+      if(!response.ok)throw Error();
+      const result=await response.json();
+      if(request!==controller)return;
+      data=result;
+      render();
+      el('updated').textContent='Actualizado a las '+format(Date.now(),{timeStyle:'short'});
+      el('gate').hidden=true;
+      el('panel').hidden=false;
+    }catch{
+      if(request!==controller)return;
+      if(el('panel').hidden)lock('No se pudo abrir el panel. Volvé a intentar.');
+      else el('updated').textContent='Falló la actualización. Se muestran los últimos datos.';
+    }finally{
+      clearTimeout(timer);
+      if(request===controller){
+        request=null;
+        el('enter').disabled=el('refresh').disabled=false;
+      }
+    }
+  }
+  el('access').onsubmit=e=>{
+    e.preventDefault();
+    if(request)return;
+    code=el('code').value.toUpperCase().replace(/[\s-]/g,'');
+    el('code').value='';
+    lastAction=Date.now();
+    if(code)load();else lock('Ingresá el código.');
+  };
+  for(const b of periods)b.onclick=()=>{n=Number(b.dataset.n);selected=null;render();};
+  el('exit').onclick=()=>lock();
+  el('refresh').onclick=load;
+  const expired=()=>code&&Date.now()-lastAction>=1200000;
+  for(const type of ['pointerdown','keydown','scroll'])document.addEventListener(type,()=>{
+    if(expired())lock();else lastAction=Date.now();
+  });
+  function tick(){
+    if(expired())lock('Sesión cerrada por inactividad.');
+    else if(data&&!document.hidden)load();
+  }
+  setInterval(tick,60000);
+  document.addEventListener('visibilitychange',tick);
+  window.addEventListener('pagehide',()=>lock());
+})();

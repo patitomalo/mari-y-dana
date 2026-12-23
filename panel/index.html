@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://7zkkd94dvj.execute-api.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Dana y Mari · Actividad del álbum</title>
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main id="gate">
+    <form id="access" autocomplete="off">
+      <img src="../img/anillos.svg" alt="" width="104" height="104">
+      <div class="signature">Dana y Mari</div>
+      <p class="eyebrow">13 · 12 · 2026</p>
+      <h1>Actividad del álbum</h1>
+      <label for="code">Código de acceso</label>
+      <input id="code" required maxlength="24" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button id="enter">Ver el panel</button>
+      <div role="status" id="error"></div>
+      <a href="/">Volver al álbum</a>
+    </form>
+  </main>
+  <main id="panel" hidden>
+    <header><a class="signature" href="/">Dana y Mari</a><button id="exit">Cerrar sesión</button></header>
+    <div class="row">
+      <h1>Actividad del álbum</h1>
+      <nav aria-label="Período"><button data-n="1">Hoy</button><button data-n="7" aria-pressed="true">7 días</button><button data-n="30">30 días</button></nav>
+    </div>
+    <div class="hero">
+      <div><p class="eyebrow">Visitas al álbum</p><strong id="visits"></strong><p id="period"></p></div>
+      <div><p class="eyebrow">Visitantes de hoy</p><strong id="visitors"></strong><p>Navegadores distintos</p></div>
+      <img src="../img/anillos.svg" alt="">
+    </div>
+    <section id="trend">
+      <h2>Visitas por día</h2>
+      <div id="plot"></div>
+      <p id="selected" aria-live="polite"></p>
+    </section>
+    <section>
+      <h2>En la galería</h2>
+      <dl>
+        <div><dt>Fotos abiertas</dt><dd id="opens"></dd></div>
+        <div><dt>Descargas individuales</dt><dd id="downloads"></dd></div>
+        <div><dt>Descargas del ZIP</dt><dd id="zip"></dd></div>
+        <div><dt>Búsquedas por selfie</dt><dd id="searches"></dd></div>
+        <div><dt>Con coincidencias</dt><dd id="found"></dd></div>
+      </dl>
+    </section>
+    <footer><div><span id="updated" role="status"></span> <button id="refresh">Actualizar</button></div>
+      <p id="since"></p>
+      <p>Una visita nueva empieza tras 30 minutos de inactividad o al cambiar el día. Los visitantes son una estimación por navegador. Las descargas cuentan clics y las coincidencias indican búsquedas con al menos una foto sugerida.</p>
+    </footer>
+  </main>
+</body>
+</html>

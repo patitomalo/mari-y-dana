@@ -28,16 +28,15 @@ function iniciarSelfie(render) {
         <svg class="progress-ring" viewBox="0 0 320 400" aria-hidden="true"><ellipse cx="160" cy="200" rx="160" ry="200" pathLength="100"/></svg>
       </div>
       <div role="status" class="guide"></div>
-      <div class="notice"></div>
       <button class="shoot"></button>
       <button class="choose"></button>
       <input type="file" accept="image/*" hidden>
-      <small></small> <a href="https://aws.amazon.com/rekognition/faqs/" rel="noopener noreferrer" target="_blank"></a>
+      <a href="https://aws.amazon.com/rekognition/faqs/" rel="noopener noreferrer" target="_blank"></a>
     </dialog>`;
   const privacy = {
-    es:['Usá solo tu foto. La imagen se enviará a Amazon Rekognition (Ohio, EE. UU.) para buscarte en el álbum.','El sitio no guarda la selfie. AWS puede conservarla para mejorar sus servicios. Usamos un identificador temporal de red para limitar consultas. Borrado del índice facial programado para el 23/03/2027.','Se alcanzó el límite de búsquedas. Probá más tarde.','No pudimos consultar el álbum. Probá de nuevo en unos minutos.','Privacidad de AWS'],
-    pt:['Use só sua foto. A imagem será enviada ao Amazon Rekognition (Ohio, EUA) para buscar você no álbum.','O site não salva a selfie. A AWS pode retê-la para melhorar os serviços. Usamos um identificador temporário de rede para limitar consultas. Exclusão do índice facial prevista para 23/03/2027.','Limite de buscas atingido. Tente mais tarde.','Não foi possível consultar o álbum. Tente novamente em alguns minutos.','Privacidade da AWS'],
-    he:['השתמשו רק בתמונה שלכם. היא תישלח אל Amazon Rekognition באוהיו, ארה״ב לחיפוש באלבום.','האתר אינו שומר את הסלפי. AWS עשויה לשמור אותו לשיפור השירות. מזהה רשת זמני משמש להגבלת החיפושים. מחיקת אינדקס הפנים מתוכננת ל־23/03/2027.','הגעתם למגבלת החיפושים. נסו שוב מאוחר יותר.','לא הצלחנו לחפש באלבום. נסו שוב בעוד כמה דקות.','פרטיות AWS']
+    es:['Se alcanzó el límite de búsquedas. Probá más tarde.','No pudimos consultar el álbum. Probá de nuevo en unos minutos.','Privacidad de AWS'],
+    pt:['Limite de buscas atingido. Tente mais tarde.','Não foi possível consultar o álbum. Tente novamente em alguns minutos.','Privacidade da AWS'],
+    he:['הגעתם למגבלת החיפושים. נסו שוב מאוחר יותר.','לא הצלחנו לחפש באלבום. נסו שוב בעוד כמה דקות.','פרטיות AWS']
   };
   const coaching={
     es:{intro:'La foto se toma automáticamente al centrar tu cara.',loading:'Preparando la captura automática…',center:'Centrá tu cara en el óvalo',many:'Solo una persona en pantalla',closer:'Acercate un poco',back:'Alejate un poco',straight:'Mirá de frente y enderezá la cabeza',light:'Buscá una luz suave de frente',hold:'¡Ahí está! Quedate quieto un segundo',manual:'Captura automática no disponible. Tocá Sacar foto.'},
@@ -61,9 +60,7 @@ function iniciarSelfie(render) {
   function update(){
     const w=t(), a=l();
     const p=privacy[window.LANG]||privacy.es;
-    get('.notice').textContent=p[0];
-    get('small').textContent=p[1];
-    get('dialog a').textContent=p[4];
+    get('dialog a').textContent=p[2];
     get('span').textContent=w[0];
     get('h2').textContent=w[0];
     close.setAttribute('aria-label',a[3]);
@@ -73,7 +70,7 @@ function iniciarSelfie(render) {
     more.hidden=expanded?!primary.length:!possible.length;
     more.textContent=expanded?w[9]+' ('+primary.length+')':a[5]+' ('+possible.length+')';
     get('p').textContent=matches.length ? (expanded?a[6]:w[9])+' · '+matches.length : '';
-    get('.guide').textContent=stream?a[1]:message===11?a[4]:message===12?p[2]:message===13?p[3]:message?w[message]:(coaching[window.LANG]||coaching.es).intro;
+    get('.guide').textContent=stream?a[1]:message===11?a[4]:message===12?p[0]:message===13?p[1]:message?w[message]:(coaching[window.LANG]||coaching.es).intro;
     shoot.textContent=stream?a[2]:a[0];
     shoot.disabled=choose.disabled=message===5;
     choose.textContent=w[2];
