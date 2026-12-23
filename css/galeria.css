@@ -78,3 +78,24 @@ body.galeria .idiomas { position: absolute; }
   .visor__flecha--sig { left: calc(50% + 14px); }
 }
 body.visor-abierto { overflow: hidden; }
+
+/* --- Música --- */
+.musica { position: fixed; left: 12px; bottom: 12px; z-index: 4000; direction: ltr; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: calc(100vw - 24px); }
+.musica__btn {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 8px 14px 8px 11px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(246,243,238,.55); color: var(--paper);
+  background: rgba(31,45,22,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font: inherit; font-size: 13px; letter-spacing: .02em;
+}
+.musica__btn:hover { background: rgba(31,45,22,.9); }
+.musica__btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.musica__titulo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.musica__ico--on { display: none; }
+.musica.suena .musica__ico--on { display: block; }
+.musica.suena .musica__ico--off { display: none; }
+.musica__video { width: 232px; max-width: 100%; padding: 6px; background: var(--paper); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+.musica__video[hidden] { display: none; }
+.musica__video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+.musica__ayuda { margin: 6px 2px 2px; font-size: 12px; color: var(--ink); text-align: center; }
+[data-lang="he"] .musica__ayuda { direction: rtl; font-family: Heebo, var(--body); }
